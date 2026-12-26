@@ -1,8 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ur"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Star Video</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#000;color:#fff;font-family:sans-serif}
@@ -16,6 +19,7 @@ video{width:100%;height:100%;object-fit:cover}
 <div class="top">⭐ Star Video</div>
 <div class="feed" id="feed"></div>
 <script>
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
 let vids=[
 "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
 "https://test-videos.co.uk/vids/jellyfish/mp4/h264/360/Jellyfish_360_10s_1MB.mp4",
