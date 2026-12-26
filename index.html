@@ -7,7 +7,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#000;color:#fff;font-family:sans-serif}
 .feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory}
-.post{height:100dvh;scroll-snap-align:start;position:relative}
+.post{height:100dvh;scroll-snap-align:start;position:relative;background:#111}
 video{width:100%;height:100%;object-fit:cover}
 .top{position:fixed;top:15px;left:0;right:0;text-align:center;font-size:24px;font-weight:bold;color:#ffd700;z-index:2;text-shadow:0 2px 8px #000}
 .name{position:absolute;left:15px;bottom:30px;font-size:20px;text-shadow:0 2px 8px #000}
@@ -17,24 +17,28 @@ video{width:100%;height:100%;object-fit:cover}
 <div class="feed" id="feed"></div>
 <script>
 let vids=[
+"https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
+"https://test-videos.co.uk/vids/jellyfish/mp4/h264/360/Jellyfish_360_10s_1MB.mp4",
+"https://test-videos.co.uk/vids/sintel/mp4/h264/360/Sintel_360_10s_1MB.mp4",
+"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+"https://www.w3schools.com/html/mov_bbb.mp4",
 "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
 "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
-"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
-"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
+"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"
 ];
 let feed=document.getElementById("feed");
-vids.forEach((src,i)=>{
+for(let i=0;i<30;i++){
+let src=vids[i%vids.length];
 let d=document.createElement("div");d.className="post";
-d.innerHTML=`<video src="${src}" loop muted playsinline></video><div class="name">@starvideo<br>ویڈیو ${i+1} - اوپر کھسکاؤ ⬆</div><button class="heart">🤍</button>`;
+d.innerHTML=`<video src="${src}" poster="https://picsum.photos/seed/star${i}/400/700" loop muted playsinline preload="metadata"></video><div class="name">@starvideo<br>ویڈیو ${i+1} - آواز کے لیے ویڈیو دباؤ 🔊</div><button class="heart">🤍</button>`;
 feed.appendChild(d);
 let v=d.querySelector("video");
-v.onclick=()=>{v.muted=!v.muted};
+v.onclick=()=>{v.muted=!v.muted;v.play()};
 d.querySelector(".heart").onclick=e=>{e.target.textContent=e.target.textContent=="❤️"?"🤍":"❤️"};
-});
+}
 let ob=new IntersectionObserver(es=>{
 es.forEach(e=>{let v=e.target.querySelector("video");
-if(e.isIntersecting){v.play()}else{v.pause()}});
+if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}});
 },{threshold:0.7});
 document.querySelectorAll(".post").forEach(p=>ob.observe(p));
 </script></body></html>
